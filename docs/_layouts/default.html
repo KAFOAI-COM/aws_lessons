@@ -8,6 +8,9 @@
 {%- if page.lang == 'ar' %}{% assign en = there %}{% assign ar = here %}{% else %}{% assign en = here %}{% assign ar = there %}{% endif %}
 <title>{{ page.title }}</title>
 <meta name="description" content="{{ page.description }}">
+{%- if page.url == '/' or page.url == '/index.html' %}
+<meta name="google-site-verification" content="v9fUijLBt_KIkuDoVSIpeOVAk5k5DiW9aT2PvotSc_4">
+{%- endif %}
 <link rel="canonical" href="{{ here }}">
 <link rel="alternate" hreflang="en" href="{{ en }}">
 <link rel="alternate" hreflang="ar" href="{{ ar }}">
