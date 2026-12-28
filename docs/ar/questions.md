@@ -1,6 +1,7 @@
 ---
 title: "أسئلة وأجوبة عن AWS للمبتدئين"
 description: "26 إجابة قصيرة بالعربي للمبتدئين في AWS: الخطة المجانية، الفرق بين IaaS و PaaS و SaaS، الشبكة العامة والخاصة، S3 و EBS، وشهادة Cloud Practitioner."
+permalink: /ar/questions.html
 lang: ar
 alternate: "/questions.html"
 ---

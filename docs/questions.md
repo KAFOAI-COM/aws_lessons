@@ -1,6 +1,7 @@
 ---
 title: "AWS questions for beginners, answered simply"
 description: "26 short answers for AWS beginners: free plan, IaaS vs PaaS vs SaaS, public vs private subnet, security group vs NACL, ALB vs NLB, S3 vs EBS and more."
+permalink: /questions.html
 lang: en
 alternate: "/ar/questions.html"
 ---

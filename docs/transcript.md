@@ -1,6 +1,7 @@
 ---
 title: "Transcript: AWS cloud foundations in one hour"
 description: "Full English transcript of the one-hour AWS lesson for beginners, by chapter, with links to each moment in the video."
+permalink: /transcript.html
 lang: en
 alternate: "/ar/transcript.html"
 ---

@@ -1,0 +1,21 @@
+# Lets GitHub Pages publish the same site from the repository root as from /docs.
+# Keep in step with docs/_config.yml.
+title: "AWS for beginners, by Agentic AI"
+url: "https://kafoai-com.github.io"
+baseurl: "/aws_lessons"
+plugins:
+  - jekyll-relative-links
+  - jekyll-sitemap
+layouts_dir: docs/_layouts
+exclude:
+  - README.md
+  - README.ar.md
+  - docs/_config.yml
+relative_links:
+  enabled: true
+  collections: false
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
