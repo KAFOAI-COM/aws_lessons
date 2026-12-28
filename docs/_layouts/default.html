@@ -47,5 +47,25 @@
 {%- endif %}
 {{ content }}
 </main>
+{%- if content contains '<pre' %}
+<script>
+document.querySelectorAll('pre').forEach(function (pre) {
+  if (!navigator.clipboard) return;
+  var ar = document.documentElement.lang === 'ar';
+  var label = ar ? 'انسخ البرنامج' : 'Copy the script';
+  var button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'copy';
+  button.textContent = label;
+  button.addEventListener('click', function () {
+    navigator.clipboard.writeText(pre.textContent).then(function () {
+      button.textContent = ar ? 'تم النسخ' : 'Copied';
+      setTimeout(function () { button.textContent = label; }, 2000);
+    });
+  });
+  pre.before(button);
+});
+</script>
+{%- endif %}
 </body>
 </html>

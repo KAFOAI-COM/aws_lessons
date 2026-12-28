@@ -44,12 +44,59 @@ video: FGqYRJMWSws
 | 0 | افتح حسابك وأمّنه | داخل الدرس عند [18:33](https://youtu.be/FGqYRJMWSws?t=1113) |
 | 1 | المستخدمون والمجموعات واختبار الصلاحيات في IAM | قيد الإعداد |
 | 2 | شبكة خاصة باستخدام VPC | قيد الإعداد |
-| 3 | خادم ويب على EC2 | قيد الإعداد |
+| 3 | خادم ويب على EC2 ([برنامج بدء التشغيل](#lab-3-script)) | قيد الإعداد |
 | 4 | قرص ونسخة منه باستخدام EBS | قيد الإعداد |
 | 5 | قاعدة بيانات MySQL على RDS | قيد الإعداد |
 | 6 | موازنة الأحمال والتوسع التلقائي | قيد الإعداد |
 
 تُضاف الفيديوهات الجديدة إلى [قائمة تشغيل الدورة بالعربية](https://www.youtube.com/playlist?list=PLDs1kKLflTVM).
+
+<a id="lab-3-script"></a>
+
+### المختبر الثالث: برنامج بدء تشغيل الخادم
+
+تحتاج هذا البرنامج في الخطوة 8 من المختبر. عند تشغيل خادم EC2 افتح **Advanced details**، وانزل إلى خانة **User data**، والصق البرنامج كاملًا ابتداءً من سطر `#!/bin/bash`.
+
+```bash
+#!/bin/bash
+set -euo pipefail
+dnf install -y httpd
+cat > /usr/local/bin/store-space <<'SCRIPT'
+#!/bin/bash
+set -euo pipefail
+kib=$(df -Pk / | awk 'NR==2 {print $2}')
+[[ "$kib" =~ ^[0-9]+$ ]]
+size=$(awk -v b="$kib" 'BEGIN{printf "%.2f", b/1048576}')
+dest=/var/www/html/index.html
+cat > "$dest.tmp" <<PAGE
+<!doctype html><meta charset="utf-8"><title>Dubai Store | Lab 03</title>
+<style>body{background:#071623;color:#f6fafb;font:clamp(20px,3vw,48px) system-ui;display:grid;place-items:center;min-height:95vh}main{border-left:8px solid #61e1c4;padding:1em 2em}strong{font-size:2em;color:#ffc464}small{color:#61e1c4}h1,p{margin:.25em 0}</style>
+<main><small>AGENTIC AI &nbsp; / &nbsp; LAB 03</small><h1>Dubai Store</h1>
+<p>Linux root filesystem &nbsp; /</p><p lang="ar" dir="rtl">حجم نظام الملفات الرئيسي</p>
+<strong>$size GiB</strong></main>
+PAGE
+chmod 644 "$dest.tmp"
+mv "$dest.tmp" "$dest"
+SCRIPT
+chmod 755 /usr/local/bin/store-space
+cat > /etc/systemd/system/store-space.service <<'UNIT'
+[Unit]
+Description=Publish Linux filesystem capacity
+After=local-fs.target cloud-init.service
+Before=httpd.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/store-space
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl daemon-reload
+systemctl enable --now store-space.service
+systemctl enable --now httpd
+curl -fsS http://127.0.0.1/ | grep -q 'GiB'
+```
+
+يثبّت البرنامج خادم الويب Apache وينشر صفحة واحدة تعرض حجم القرص كما يراه نظام Linux. تتحدّث الصفحة كلما بدأ الخادم، فتستطيع مقارنة الحجم قبل تكبير القرص وبعده. البرنامج مكتوب لنظام Amazon Linux 2023.
 
 ## عن الدرس
 
