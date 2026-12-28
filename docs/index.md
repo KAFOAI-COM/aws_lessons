@@ -42,12 +42,59 @@ By the end you can read a basic AWS architecture diagram and explain why each pi
 | 0 | Open and secure your account | in the lesson at [16:29](https://youtu.be/j6G-9dzPNBk?t=989) |
 | 1 | Users, groups and access tests with IAM | in preparation |
 | 2 | A private network with VPC | in preparation |
-| 3 | A web server on EC2 | in preparation |
+| 3 | A web server on EC2 ([startup script](#lab-3-script)) | in preparation |
 | 4 | A disk and its snapshot with EBS | in preparation |
 | 5 | A MySQL database on RDS | in preparation |
 | 6 | Load balancing and Auto Scaling | in preparation |
 
 New videos are added to the [English course playlist](https://www.youtube.com/playlist?list=PLBFtFoC2Y2tI).
+
+<a id="lab-3-script"></a>
+
+### Lab 3: startup script for the web server
+
+Step 8 of the lab asks for this script. When you launch the EC2 instance, open **Advanced details**, scroll down to **User data** and paste all of it, starting from the `#!/bin/bash` line.
+
+```bash
+#!/bin/bash
+set -euo pipefail
+dnf install -y httpd
+cat > /usr/local/bin/store-space <<'SCRIPT'
+#!/bin/bash
+set -euo pipefail
+kib=$(df -Pk / | awk 'NR==2 {print $2}')
+[[ "$kib" =~ ^[0-9]+$ ]]
+size=$(awk -v b="$kib" 'BEGIN{printf "%.2f", b/1048576}')
+dest=/var/www/html/index.html
+cat > "$dest.tmp" <<PAGE
+<!doctype html><meta charset="utf-8"><title>Dubai Store | Lab 03</title>
+<style>body{background:#071623;color:#f6fafb;font:clamp(20px,3vw,48px) system-ui;display:grid;place-items:center;min-height:95vh}main{border-left:8px solid #61e1c4;padding:1em 2em}strong{font-size:2em;color:#ffc464}small{color:#61e1c4}h1,p{margin:.25em 0}</style>
+<main><small>AGENTIC AI &nbsp; / &nbsp; LAB 03</small><h1>Dubai Store</h1>
+<p>Linux root filesystem &nbsp; /</p><p lang="ar" dir="rtl">حجم نظام الملفات الرئيسي</p>
+<strong>$size GiB</strong></main>
+PAGE
+chmod 644 "$dest.tmp"
+mv "$dest.tmp" "$dest"
+SCRIPT
+chmod 755 /usr/local/bin/store-space
+cat > /etc/systemd/system/store-space.service <<'UNIT'
+[Unit]
+Description=Publish Linux filesystem capacity
+After=local-fs.target cloud-init.service
+Before=httpd.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/store-space
+[Install]
+WantedBy=multi-user.target
+UNIT
+systemctl daemon-reload
+systemctl enable --now store-space.service
+systemctl enable --now httpd
+curl -fsS http://127.0.0.1/ | grep -q 'GiB'
+```
+
+It installs the Apache web server and publishes one page that shows the size of the disk as Linux sees it. The page updates each time the server starts, so you can compare the size before and after you make the disk bigger. The script is written for Amazon Linux 2023.
 
 ## About the lesson
 
