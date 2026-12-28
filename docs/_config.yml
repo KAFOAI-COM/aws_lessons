@@ -1,0 +1,14 @@
+title: "AWS for beginners, by Agentic AI"
+url: "https://kafoai-com.github.io"
+baseurl: "/aws_lessons"
+plugins:
+  - jekyll-relative-links
+  - jekyll-sitemap
+relative_links:
+  enabled: true
+  collections: false
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
