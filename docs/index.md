@@ -1,6 +1,7 @@
 ---
 title: "AWS for beginners: free one-hour cloud foundations course"
 description: "Learn AWS cloud foundations in one free hour: billing, Regions, IAM, VPC, EC2, S3, RDS and Auto Scaling, taught through one online store. English and Arabic."
+permalink: /
 lang: en
 alternate: "/ar/"
 video: j6G-9dzPNBk

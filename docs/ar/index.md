@@ -1,6 +1,7 @@
 ---
 title: "شرح AWS بالعربي: دورة أساسيات السحابة في ساعة"
 description: "تعلّم أساسيات AWS بالعربي في ساعة مجانية: الفاتورة والمناطق و IAM و VPC و EC2 و S3 و RDS والتوسع التلقائي، من خلال متجر إلكتروني واحد."
+permalink: /ar/
 lang: ar
 alternate: "/"
 video: FGqYRJMWSws

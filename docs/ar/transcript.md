@@ -1,6 +1,7 @@
 ---
 title: "النص الكامل: أساسيات AWS بالعربي في ساعة"
 description: "النص الكامل لدرس أساسيات AWS بالعربي للمبتدئين، مقسّم حسب الفصول، مع رابط لكل فصل في الفيديو."
+permalink: /ar/transcript.html
 lang: ar
 alternate: "/transcript.html"
 ---
