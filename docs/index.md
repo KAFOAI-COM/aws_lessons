@@ -40,14 +40,14 @@ By the end you can read a basic AWS architecture diagram and explain why each pi
 | Lab | Topic | Video |
 | --- | --- | --- |
 | 0 | Open and secure your account | in the lesson at [16:29](https://youtu.be/j6G-9dzPNBk?t=989) |
-| 1 | Users, groups and access tests with IAM | in preparation |
+| 1 | Users, groups and access tests with IAM | [Watch Lab 1](https://youtu.be/4CKBNuoGplA) |
 | 2 | A private network with VPC | in preparation |
 | 3 | A web server on EC2 ([startup script](#lab-3-script)) | in preparation |
 | 4 | A disk and its snapshot with EBS | in preparation |
 | 5 | A MySQL database on RDS | in preparation |
 | 6 | Load balancing and Auto Scaling | in preparation |
 
-New videos are added to the [English course playlist](https://www.youtube.com/playlist?list=PLBFtFoC2Y2tI).
+Each lab video has English and Arabic audio. To switch, open **Settings**, then **Audio track** in the YouTube player. New videos are added to the [English course playlist](https://www.youtube.com/playlist?list=PLBFtFoC2Y2tI).
 
 <a id="lab-3-script"></a>
 
@@ -98,6 +98,6 @@ It installs the Apache web server and publishes one page that shows the size of 
 
 ## About the lesson
 
-Written by Dr. Basel Magableh. Both voices are AI-generated: in the English lesson the narrator is a stock AI voice, and in the Arabic lesson it is an AI version of Dr. Basel's own voice. Hala is an AI character. Dr. Basel teaches computer science at the Technological University in Dublin.
+Written by Dr. Basel Magableh. Both voices are AI-generated: in the English lesson the narrator is a stock AI voice, and in the Arabic lesson it is an AI version of Dr. Basel's own voice. The lab videos use the AI version of Dr. Basel's voice in both languages. Hala is an AI character. Dr. Basel teaches computer science at the Technological University in Dublin.
 
 This is an independent lesson. It is not made, sponsored or endorsed by Amazon Web Services or AWS Academy. AWS and its service names are trademarks of Amazon.com, Inc. or its affiliates. The store is a teaching case and its numbers are illustrative. Prices and offers change, so check the AWS website before you decide anything.
