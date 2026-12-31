@@ -14,4 +14,8 @@ th, td { padding: .5rem .6rem; border-bottom: 1px solid #d9dee5; text-align: sta
 blockquote { margin: 1.5rem 0; padding: .1rem 1rem; border-inline-start: 4px solid #0b5cad; background: #f2f6fb; }
 code { direction: ltr; unicode-bidi: isolate; font: .9em/1.6 ui-monospace, Menlo, Consolas, monospace; }
 pre { direction: ltr; text-align: left; overflow-x: auto; margin: 0; padding: 1rem; background: #f2f6fb; border: 1px solid #d9dee5; }
-.copy { display: block; margin: 0 0 .5rem; padding: .45rem .9rem; font: inherit; color: #fff; background: #0b5cad; border: 0; border-radius: .3rem; cursor: pointer; }
+.file-actions { display: flex; gap: .5rem; margin: .5rem 0; }
+.file-actions button { padding: .45rem .9rem; font: inherit; color: #fff; background: #0b5cad; border: 0; border-radius: .3rem; cursor: pointer; }
+details { margin: 1rem 0; border: 1px solid #d9dee5; padding: 0 1rem; }
+summary { padding: .7rem 0; cursor: pointer; }
+details[open] { padding-bottom: 1rem; }
